@@ -46,6 +46,8 @@
   },
   "scripts": {
     "build": "tsc -b tsconfig.build.json && vite build && vue-tsc -p tsconfig.dts.json && rollup -c rollup.dts.config.mjs",
+    "prepack": "node scripts/pack-maps.mjs scrub",
+    "postpack": "node scripts/pack-maps.mjs restore",
     "test": "vitest run"
   },
   "peerDependencies": {

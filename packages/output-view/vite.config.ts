@@ -68,8 +68,9 @@ const theme = (): Plugin => ({
 
 /**
  * A source map's path for a module the bundle holds: core's and tokens' files (bundled in, so their text is in
- * sourcesContent) under node_modules/@jsnb/<name>, where this package resolves them in the repository, instead of.
- * ./../../core/dist; every source stays inside the package.
+ * sourcesContent) under node_modules/@jsnb/<name>, where this package resolves them in the repository, instead of
+ * ./../../core/dist. The worktree's maps therefore name the real files next to the checkout; scripts/pack-maps.mjs
+ * removes these sources for the packed package, leaving the worktree maps (and the contract tests) untouched.
  */
 const inPackage = (source: string, map: string): string => {
   const file = resolve(dirname(map), source);
